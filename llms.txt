@@ -36,6 +36,10 @@
 - Headquarters: 17-10 Cheongdam-dong, Gangnam-gu, Seoul, Republic of Korea
 - Factory: 33 Jeongoksandan 1-gil, Seosin-myeon, Hwaseong-si, Gyeonggi-do, Republic of Korea
 
+## Spacewavy in Korea
+
+In Korea, Spacewavy sells Wavyroom modular homes (about 15 to 40 pyeong, with published prices), lodging rooms and saunas for resorts, public shelters for city governments (including two climate shelters in Dongjak-gu, Seoul, and the SOOM green shelter developed with Korea Urban Greening), industrial modules and enclosures, and manufactures LG Electronics' Smart Cottage as an ODM partner. Factories in Hwaseong and Dangjin. Korean site and summary: https://www.wavyroom.com/kr and https://www.wavyroom.com/kr/llms.txt
+
 ## Optional
 
 - [Wavyroom Korea (Korean): modular homes, lodging, saunas, public shelters](https://www.wavyroom.com/kr/llms.txt)
