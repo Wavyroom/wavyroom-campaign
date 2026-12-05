@@ -54,4 +54,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.wavyroom.com/sitemap.xml
+Sitemap: https://www.wavyroom.com/en/sitemap.xml

@@ -40,6 +40,8 @@
    "name": "Wavyroom",
    "legalName": "Spacewavy Co., Ltd.",
    "url": "https://www.wavyroom.com/en/",
+   "alternateName": ["Spacewavy", "Wavyroom Inc."],
+   "sameAs": ["https://www.wavyroom.com/kr", "https://www.linkedin.com/company/wavyroom"],
    "logo": {
     "@type": "ImageObject",
     "url": "https://www.wavyroom.com/en/images/logo_black.png"
@@ -114,6 +116,7 @@
    "@type": "Product",
    "@id": "https://www.wavyroom.com/en/#the-studio",
    "name": "Wavyroom The Studio",
+   "url": "https://www.wavyroom.com/en/backyard-studio/",
    "description": "A factory-built backyard studio of 119 sq ft, used as a backyard office, playroom, yoga room or prayer room. Charred timber exterior, insulated walls, floor and roof, assembled in three days or less.",
    "image": [
     "https://www.wavyroom.com/en/images/room-exterior.jpg"
@@ -131,7 +134,7 @@
     "price": "24900",
     "priceCurrency": "USD",
     "availability": "https://schema.org/PreOrder",
-    "url": "https://www.wavyroom.com/en/",
+    "url": "https://www.wavyroom.com/en/#pricing",
     "seller": {
      "@id": "https://www.wavyroom.com/en/#org"
     },
@@ -178,6 +181,7 @@
    "@type": "Product",
    "@id": "https://www.wavyroom.com/en/#the-sauna",
    "name": "Wavyroom The Sauna",
+   "url": "https://www.wavyroom.com/en/outdoor-sauna/",
    "description": "A factory-built outdoor sauna of 89 sq ft with a cedar-lined interior and a two-tier bench. Charred timber exterior, assembled in three days or less. The sauna heater is specified by us and bought separately by the owner.",
    "image": [
     "https://www.wavyroom.com/en/images/sauna-hero.jpg"
@@ -195,7 +199,7 @@
     "price": "25900",
     "priceCurrency": "USD",
     "availability": "https://schema.org/PreOrder",
-    "url": "https://www.wavyroom.com/en/",
+    "url": "https://www.wavyroom.com/en/#pricing",
     "seller": {
      "@id": "https://www.wavyroom.com/en/#org"
     },
@@ -381,6 +385,10 @@
   * { box-sizing: border-box; }
   img { max-width: 100%; }
   [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .foot-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid #262521; padding-top: 20px; }
+  .foot-links a { color: #CFCCC5; text-decoration: none; }
+  .foot-links a:hover { color: #fff; }
   body {
     margin: 0;
     background: var(--bg);
@@ -1179,7 +1187,7 @@
       <button type="button" data-set-market="ca" aria-pressed="false">Canada</button>
     </div>
     <div class="wrap">
-      <h1>Your backyard<br>is <em>boring.</em></h1>
+      <h1><span class="sr-only">Wavyroom prefab backyard studios and outdoor saunas. </span>Your backyard<br>is <em>boring.</em></h1>
       <p class="hero-promise">We fix that in three days.</p>
       <p class="hero-sub"><span class="only-us">A factory-built room, 120 sq ft or under, finished inside and out.</span><span class="only-ca">A factory-built room, 89 sq ft, finished inside and out. Under BC's building-permit line.</span></p>
       <div class="hero-cta">
@@ -1913,7 +1921,7 @@
       </p>
       <div class="coupon">
         <div class="amt"><span class="mkt" data-us="$200" data-ca="C$300">$200</span></div>
-        <p>Your price when you order: The Studio <b style="color:#F3F2EF;"><span class="mkt" data-us="$24,700" data-ca="C$30,600">$24,700</span></b>, The Sauna <b style="color:#F3F2EF;"><span class="mkt" data-us="$27,700" data-ca="C$35,600">$27,700</span></b>. Early bird plus the <span class="mkt" data-us="$200" data-ca="C$300">$200</span>, no code to keep track of.</p>
+        <p>Your price when you order: The Studio <b style="color:#F3F2EF;"><span class="mkt" data-us="$24,700" data-ca="C$30,600">$24,700</span></b>, The Sauna <b style="color:#F3F2EF;"><span class="mkt" data-us="$25,700" data-ca="C$33,600">$25,700</span></b>. Early bird plus the <span class="mkt" data-us="$200" data-ca="C$300">$200</span>, no code to keep track of.</p>
       </div>
     </div>
 
@@ -1972,7 +1980,7 @@
         and applied when you order.</p>
         <div class="applied">
           <div><span>The Studio, your price</span><b><span class="mkt" data-us="$24,700" data-ca="C$30,600">$24,700</span></b></div>
-          <div><span>The Sauna, your price</span><b><span class="mkt" data-us="$27,700" data-ca="C$35,600">$27,700</span></b></div>
+          <div><span>The Sauna, your price</span><b><span class="mkt" data-us="$25,700" data-ca="C$33,600">$25,700</span></b></div>
         </div>
         <p style="margin-top: 18px;">Nothing is charged today. The call is to answer your questions and plan the install.</p>
       </div>
@@ -2003,6 +2011,18 @@
         <p class="only-us a-line">630 Lemens Ave<br>Hutto, TX 78634, United States</p><p class="only-ca a-line">Port Coquitlam warehouse<br>British Columbia, Canada</p>
       </div>
     </div>
+    <nav class="foot-links" aria-label="More from Wavyroom">
+      <a href="backyard-studio/">The Studio, backyard studio</a>
+      <a href="outdoor-sauna/">The Sauna, outdoor sauna</a>
+      <a href="backyard-office/">Backyard office</a>
+      <a href="backyard-prayer-room/">Backyard prayer room</a>
+      <a href="guides/california-120-sq-ft-permit-exemption/">California 120 sq ft permit guide</a>
+      <a href="guides/bc-10-square-metre-accessory-building/">BC 10 m² guide</a>
+      <a href="guides/backyard-studio-vs-adu/">Backyard studio vs ADU</a>
+      <a href="guides/outdoor-sauna-cost/">Outdoor sauna cost</a>
+      <a href="faq/">FAQ</a>
+      <a href="about/">About Wavyroom</a>
+    </nav>
   </div>
 </footer>
 
