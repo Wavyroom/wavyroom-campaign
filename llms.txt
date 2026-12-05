@@ -1,49 +1,45 @@
-# Wavyroom
+# Wavyroom (North America)
 
-> Wavyroom makes factory-built backyard studios and outdoor saunas for homes in
-> the United States and Canada. Each unit is cut, insulated and finished in our
-> own factory in Korea, shipped flat, and assembled on the customer's property in
-> three days or less. Built by Spacewavy Co., Ltd., which has delivered more than
-> 300 houses since 2019.
+> Wavyroom makes factory-built backyard studios and outdoor saunas for homes in the United States and Canada. Each unit is cut, insulated and finished as panels in the Wavyroom factory in Hwaseong, Korea, shipped to a warehouse in Los Angeles or Port Coquitlam (BC), and assembled on the customer's property by a licensed local contractor in three days or less. Wavyroom is made by Spacewavy Co., Ltd. (Seoul, founded 2019), which has designed, built and delivered about 300 homes in Korea. US company: Wavyroom Inc., Hutto, Texas.
 
-## Products
+## Products and prices (early-bird; regular price in brackets)
 
-- **The Studio** — 119 sq ft (8'3" × 14'5" / 2,513 × 4,403 mm). From $24,900 USD.
-  A backyard office, playroom, yoga room or prayer room. Charred timber exterior,
-  shingle and zinc roof, insulated walls, floor and roof, LVT flooring, interior
-  walls painted on site. In Canada this model is built at 89 sq ft.
-- **The Sauna** — 89 sq ft overall (8'2" × 10'10" / 2,500 × 3,300 mm), 9'10" tall,
-  with a 7'3" × 7'3" cedar-lined interior. From $27,900 USD.
-  Two-tier cedar bench, Harvia Cilindro PC90E 9 kW electric heater with stones and
-  digital controls included, picture window, deck and outdoor bench.
+- **The Studio**: backyard studio for an office, playroom, yoga room or prayer room. 119 sq ft in the US (8'3" x 14'5", 2,513 x 4,403 mm); 89 sq ft in Canada (8'2" x 10'10"). $24,900 USD [$26,900]; C$30,900 [C$32,900]. 2x4/2x6 wood frame, 18 mm OSB, glass or mineral wool insulation in walls, floor and roof, charred timber exterior, shingle and zinc roof, LVT floor.
+- **The Sauna**: outdoor Finnish sauna. 89 sq ft (8'2" x 10'10"), 9'10" tall, cedar-lined 7'3" x 7'3" interior, two-tier cedar bench for four. $25,900 USD [$27,900]; C$33,900 [C$35,900]. The heater is NOT included: Wavyroom specifies a Harvia Cilindro PC90E 9 kW (240V, dedicated circuit), which the owner buys from a North American dealer; the crew fits it.
 
-## How it works
+## Included and not included
 
-1. Panels are cut, insulated and finished at the Wavyroom factory in Korea.
-2. Ocean freight to a Los Angeles warehouse (United States) or a Port Coquitlam,
-   British Columbia warehouse (Canada). Included in the price.
-3. Local delivery to the customer's address — quoted separately.
-4. Assembly by a licensed local general contractor, three days or less on site.
-   No foundation poured, no framing cut on site.
+- Included: the factory-built kit and ocean freight to the Los Angeles (US) or Port Coquitlam (Canada) warehouse.
+- Quoted separately for each address: local delivery, assembly, on-site electrical by a licensed electrician, any concrete pad, permit fees, sales tax or GST/PST, and the sauna heater.
+- Lead time target: three months from confirmed order. On-site work: three days or less. Warranty: structure and frame 5 years; workmanship and installation 1 year.
+- These are detached accessory buildings, not ADUs or dwelling units.
 
-## Permits
+## Pages
 
-In California a detached accessory structure of 120 sq ft or less is exempt from a
-building permit. In British Columbia the threshold is 10 m² (about 108 sq ft);
-the Canadian models are built to sit under it. These are detached accessory
-buildings, not dwelling units and not ADUs, and local rules often restrict
-sleeping, cooking, plumbing or rental use. Wavyroom does not certify exemption —
-the customer's municipality decides, and the local contractor files any permit.
-
-## Not included in the price
-
-Local delivery from the warehouse, backyard assembly, on-site electrical work by a
-licensed electrician, a concrete pad or foundation mat, sales tax (US) or GST and
-PST (Canada), and any municipal permit fee.
+- [Home and pricing](https://www.wavyroom.com/en/)
+- [The Studio, prefab backyard studio](https://www.wavyroom.com/en/backyard-studio/)
+- [The Sauna, prefab outdoor sauna](https://www.wavyroom.com/en/outdoor-sauna/)
+- [Backyard office](https://www.wavyroom.com/en/backyard-office/)
+- [Backyard prayer room](https://www.wavyroom.com/en/backyard-prayer-room/)
+- [California 120 sq ft permit exemption](https://www.wavyroom.com/en/guides/california-120-sq-ft-permit-exemption/)
+- [BC 10 m² accessory building rule](https://www.wavyroom.com/en/guides/bc-10-square-metre-accessory-building/)
+- [Backyard studio vs ADU](https://www.wavyroom.com/en/guides/backyard-studio-vs-adu/)
+- [What an outdoor sauna costs](https://www.wavyroom.com/en/guides/outdoor-sauna-cost/)
+- [FAQ](https://www.wavyroom.com/en/faq/)
+- [About Wavyroom and Spacewavy](https://www.wavyroom.com/en/about/)
+- [Full text of all pages](https://www.wavyroom.com/en/llms-full.txt)
 
 ## Contact
 
-- Website: https://www.wavyroom.com/en/
-- Enquiries: hello@spacewavy.com
+- Enquiries: hello@spacewavy.com, +82 2 6085 1896
 - United States: 630 Lemens Ave, Hutto, TX 78634
 - Headquarters: 17-10 Cheongdam-dong, Gangnam-gu, Seoul, Republic of Korea
+- Factory: 33 Jeongoksandan 1-gil, Seosin-myeon, Hwaseong-si, Gyeonggi-do, Republic of Korea
+
+## Spacewavy in Korea
+
+In Korea, Spacewavy sells Wavyroom modular homes (about 15 to 40 pyeong, with published prices), lodging rooms and saunas for resorts, public shelters for city governments (including two climate shelters in Dongjak-gu, Seoul, and the SOOM green shelter developed with Korea Urban Greening), industrial modules and enclosures, and manufactures LG Electronics' Smart Cottage as an ODM partner. Factories in Hwaseong and Dangjin. Korean site and summary: https://www.wavyroom.com/kr and https://www.wavyroom.com/kr/llms.txt
+
+## Optional
+
+- [Wavyroom Korea (Korean): modular homes, lodging, saunas, public shelters](https://www.wavyroom.com/kr/llms.txt)
