@@ -1,5 +1,5 @@
 /* Shared styles for the Wavyroom North America content pages.
-   Same tokens as the home page: Pretendard, warm neutrals, lime only on calls to action. */
+   Same tokens as the home page: Helvetica, warm neutrals, lime only on calls to action. */
 :root {
   --ink: #121212;
   --paper: #F7F6F3;
@@ -8,7 +8,7 @@
   --soft: #4A4844;
   --lime: #D3F170;
   --lime-dim: #C7E261;
-  --font: "Pretendard Variable", Pretendard, "Helvetica Neue", Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gutter: clamp(20px, 5vw, 56px);
   --maxw: 1120px;
   color-scheme: light;
@@ -107,3 +107,74 @@ footer { background: #0E0E0D; color: #A8A49C; font-size: 13px; padding: 44px 0 5
 .foot a { color: #CFCCC5; text-decoration: none; display: block; margin-bottom: 6px; }
 .foot a:hover { color: #fff; }
 .foot p { margin-bottom: 10px; }
+
+/* Shared reading and product pages */
+:root { --paper:#fff; --ink:#171916; --line:#d9dbd5; --soft:#595c56; --maxw:1440px; --gutter:clamp(22px,5.1vw,96px) }
+html { scroll-padding-top:96px }
+body { letter-spacing:-.015em; font-size:1.08rem }
+.bar {background:#fffffff5}
+.bar-in {height:72px}
+.bar-brand img {width:clamp(135px,14vw,186px); height:auto}
+.bar nav {font-size:.95rem;gap:2.4vw}
+.bar nav a {color:var(--ink)}
+.bar nav a:is(:hover,[aria-current]) {text-decoration:underline;text-underline-offset:6px}
+.btn{font-weight:500;font-size:.96rem;min-height:46px;padding:10px 23px;transition:transform .24s}
+.btn:hover{transform:translateY(-2px)}
+h1,h2,h3 {font-weight:500;letter-spacing:-.045em}
+h1 {font-size:clamp(2.65rem,5vw,4.9rem);line-height:1.04;letter-spacing:-.057em}
+h2 {font-size:clamp(1.8rem,3vw,2.5rem)}
+.head {padding:30px 0}
+.head .lede {font-size:clamp(1.08rem,1.6vw,1.36rem);line-height:1.5;letter-spacing:-.022em;margin:22px 0}
+.narrow{max-width:940px}
+main>.narrow:first-child{max-width:var(--maxw)}
+main>.narrow:first-child h1{max-width:20ch}
+.hero-img,.grid2 img,.grid3 img{border-radius:8px}
+.hero-img{margin-top:20px}
+.hero-img.portrait{aspect-ratio:1.6}
+.hero-img.portrait img{object-position:center 55%}
+.answer {border:none;padding:25px 30px;border-radius:6px;background:#f1f1ee}
+.card,.faq details{border:none;border-radius:0;border-top:1px solid var(--line);padding:21px 0;margin:0}
+.card b{font-size:1.18rem;line-height:1.3;font-weight:500}
+a.card:hover b{text-decoration:underline;text-underline-offset:4px}
+.card span,.note{font-size:.95rem}
+.faq summary{font-size:1.16rem;padding:0 26px 0 0;font-weight:500;position:relative}
+.faq summary::after{position:absolute;right:0;top:0}
+.faq details p{margin:16px 14px 0 0}
+.specs{border-radius:0;font-size:1rem}
+.close,footer{background:#181b16}
+.foot img{height:auto;width:162px}
+.foot a,.foot p{font-size:.93rem}
+.use-menu{display:grid;gap:14px;grid-template-columns:repeat(2, minmax(0,1fr));margin:20px 0}
+.use-menu a{font-size:1.2rem;text-decoration:none}
+.use-menu img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;margin-bottom:8px;border-radius:6px}
+.use-menu a:hover{text-decoration:underline}
+@media(min-width:1000px){main:has(.product-head){display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1510px;margin:0 auto;padding-top:44px}
+main:has(.product-head)>.wrap:nth-child(2){padding-left:0;width:100%}
+main:has(.product-head) .hero-img{aspect-ratio:1/1.02;margin:0}
+main:has(.product-head) .hero-img.portrait{aspect-ratio:.85}
+main:has(.product-head)>.body{grid-column:1/-1;padding-top:56px;min-width:0;width:100%}
+.product-head h1{font-size:clamp(3rem,4.2vw,4.6rem)}
+}
+@media(max-width:880px){.bar-in{height:auto;min-height:68px;flex-wrap:wrap;gap:0;padding-block:11px}.bar nav{width:100%;display:flex;order:3;justify-content:space-between;gap:8px;font-size:.87rem;padding:13px 0 0;white-space:nowrap;overflow:auto}.bar .btn{min-height:42px;font-size:.89rem;padding:8px 17px}.bar{position:relative}.head{padding:6px 0 14px}.hero-img.portrait{aspect-ratio:.85}.specs th,.specs td{font-size:.94rem;padding:12px 6px;overflow-wrap:anywhere}.specs{table-layout:fixed}.body{overflow-wrap:anywhere}.grid2{gap:0 18px}.use-menu{gap:14px 10px}.use-menu a{font-size:1rem}}
+main:has(.product-head)>.close{grid-column:1/-1}
+.grid2 img,.grid3 img,.body figure img{height:auto}
+@media(max-width:760px){.grid3 img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:1.55;object-position:center 45%}}
+
+/* Product summary, with prices in both currencies. */
+.kit-prices{border-top:1px solid var(--line);padding-top:17px;display:flex;gap:clamp(20px,3.9vw,60px)}
+.kit-prices>div{display:grid;gap:3px}
+.kit-prices span,.product-extra{font-size:.88rem;color:#575a54;line-height:1.44}
+.kit-prices strong{font-weight:500;letter-spacing:-.042em;font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.3}
+.product-extra{max-width:55ch;margin:12px 0 20px}
+main:has(.product-head) .grid2 img{aspect-ratio:1.1}
+main:has(.product-head) .hero-img img{height:100%;object-fit:cover}
+@media(max-width:550px){
+ .kit-prices{gap:10px;justify-content:space-between}
+ .kit-prices span{font-size:.78rem}
+ .kit-prices strong{font-size:1.4rem}
+ .product-head .cta{gap:8px}
+ .product-head .btn{padding:11px 17px;font-size:.9rem}
+ .product-head h1{font-size:clamp(2.5rem,10.5vw,3.3rem)}
+ .bar-brand img{max-width:128px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
