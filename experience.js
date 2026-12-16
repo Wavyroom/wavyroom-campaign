@@ -16,9 +16,9 @@ const kits = {
   studio:{
     name:'The Studio', image:'room-exterior',prices:{us:24900,ca:30900},
     intro:'One studio, four ways to make it yours.',
-    note:'Studio scenes are renderings. Furniture is for illustration and is not included.',
+    note:'Studio renderings show a timber finish. Standard walls and ceilings are painted white. Furniture is not included.',
     hot:['A wall of glass','A broad window brings daylight to your desk and keeps the garden in view.'],
-    finish:'LVT floor, painted walls', path:'backyard-studio/'
+    finish:'White paint, LVT floor', path:'backyard-studio/'
   },
   sauna:{
     name:'The Sauna', image:'sauna-hero',prices:{us:25900,ca:33900},
@@ -45,12 +45,13 @@ const gallery = {
 let saved='', zone='';
 try {saved=localStorage.getItem('wr-market'); zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';} catch {}
 const canada=/^America\/(Vancouver|Edmonton|Winnipeg|Toronto|Halifax|St_Johns|Regina|Whitehorse|Yellowknife|Iqaluit|Moncton|Glace_Bay|Goose_Bay|Dawson_Creek|Fort_Nelson|Creston|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Blanc-Sablon|Nipigon|Rainy_River|Thunder_Bay|Montreal|Toronto)$/;
-let market=[params.get('m'),saved].find(m=>['us','ca'].includes(m))||(canada.test(zone)?'ca':'us');
+const markets=['us','ca','au'];
+let market=[params.get('m')?.toLowerCase(),saved].find(m=>markets.includes(m))||(/^Australia\//.test(zone)?'au':canada.test(zone)?'ca':'us');
 let purpose=gallery.studio.some(v=>v[0]===params.get('space'))?params.get('space'):'studio';
 let kind=params.get('space')==='sauna'||location.hash==='#the-sauna'?'sauna':'studio';
-let metric=market==='ca', view='built', model, tourIndex=0, viewerUsed=false;
-const price = k => (market==='ca'?'C$':'$')+kits[k].prices[market].toLocaleString('en-US');
-const area = k => k==='studio' && market==='us'?'119 sq ft':'89 sq ft';
+let metric=market!=='us', view='built', model, tourIndex=0, viewerUsed=false;
+const price = k => market==='au'?'On request':(market==='ca'?'C$':'$')+kits[k].prices[market].toLocaleString('en-US');
+const area = k => market==='au' && metric?(k==='studio'?'11.06 m²':'8.25 m²'):k==='studio' && market!=='ca'?'119 sq ft':'89 sq ft';
 const modelKind = () => kind==='studio' && market==='ca'?'compact':kind;
 const layoutUse = () => kind==='sauna'?'sauna':purpose==='studio'?'office':purpose;
 const activeUse = () => kind==='studio'?purpose:'sauna';
@@ -90,6 +91,7 @@ window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnima
 scrollState();
 function updateSpecs(){
   const large=modelKind()==='studio';
+  bind('area',area(kind));
   if(kind==='studio')model?.setPurpose?.(layoutUse());
   bind('dimensions', metric ? large?'2,513 × 4,403 mm':'2,500 × 3,300 mm': large?'8′3″ × 14′5″':'8′2″ × 10′10″');
   bind('height',metric?'3,000 mm':'9′10″');
@@ -104,8 +106,13 @@ function galleryGrid(){
   if(!reduce.matches)all('.tile',root).forEach((el,i)=>el.animate?.([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:435,delay:i*50,fill:'backwards',easing:'ease-out'}));
 }
 function updateUI(changeGallery=true){
-  const k=kits[kind],ca=market==='ca';
+  const k=kits[kind],ca=market==='ca',au=market==='au';
   document.documentElement.dataset.kind=kind;document.documentElement.dataset.market=market;
+  document.documentElement.lang=au?'en-AU':ca?'en-CA':'en-US';
+  all('[data-au-text]').forEach(el=>{
+    if(el.dataset.naText===undefined)el.dataset.naText=el.textContent;
+    el.textContent=au?el.dataset.auText:el.dataset.naText;
+  });
   all('[data-country]').forEach(el=>el.value=market);
   all('[data-model]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.model===kind));
   all('.scene').forEach(el=>el.classList.toggle('active',el.classList.contains(kind)));
@@ -113,13 +120,14 @@ function updateUI(changeGallery=true){
   bind('nextSpace',kind==='studio'?'The Sauna':'The Studio');
   $('.hotspot').setAttribute('aria-label','Explore '+k.name+' materials');
   $('.stage').setAttribute('aria-label',kind==='studio'?'Studio rendering. A dark timber room with a glass wall and a family on the entry deck.':'Wavyroom Sauna in Korea at dusk, with a robe hanging by the entrance.');
-  $('#feature-model').setAttribute('aria-label','Explore '+k.name+' from '+price(kind));
-  $('#details-link').href=k.path+(location.protocol==='file:'&&!window.wavyroomPreview?'index.html':'');$('#details-link').textContent=k.name.slice(4)+' specifications';
-  bind('country',market.toUpperCase());bind('port',ca?'Port Coquitlam':'Los Angeles');
-  bind('model',k.name);bind('short',k.name.slice(4));bind('price',price(kind));bind('area',area(kind));bind('finish',k.finish);
-  bind('hotTitle',k.hot[0]);bind('hotCopy',k.hot[1]);bind('galleryText',k.intro);bind('disclosure',k.note);
+  $('#feature-model').setAttribute('aria-label','Explore '+k.name+(au?' for Australia':' from '+price(kind)));
+  $('#details-link').href=au?'#technology':k.path+(location.protocol==='file:'&&!window.wavyroomPreview?'index.html':'');
+  $('#details-link').textContent=k.name.slice(4)+(au?' dimensions and 3D':' specifications');
+  bind('country',market.toUpperCase());bind('port',au?'':ca?'Port Coquitlam':'Los Angeles');
+  bind('model',k.name);bind('short',k.name.slice(4));bind('price',price(kind));bind('finish',k.finish);
+  bind('hotTitle',k.hot[0]);bind('hotCopy',k.hot[1]);bind('galleryText',k.intro);bind('disclosure',au&&kind==='sauna'?'Photographed in Korea. We’ll confirm Australian specifications and heater options for your site.':k.note);
   for(let m of Object.keys(kits)){
-    bind(m+'Price',price(m));bind(m+'Size',area(m)+' · '+(m==='sauna'?'4 seats':'4 layouts'));
+    bind(m+'Price',price(m));bind(m+'Size',(au?'':area(m)+' · ')+(m==='sauna'?'4 seats':'4 layouts'));
   }
   if(changeGallery)galleryGrid();
   $('#arrangement').value=purpose==='studio'?'office':purpose;
@@ -132,12 +140,13 @@ function choose(next){
   toggleHot(false);updateUI();motion($('.caption'));track('model_selected');
 }
 function changeMarket(m){
-  if(!['us','ca'].includes(m))return;
-  market=m;metric=m==='ca';
+  if(!markets.includes(m))return;
+  market=m;metric=m!=='us';
   try{localStorage.setItem('wr-market',m)}catch{}
   const url=new URL(location.href);
-  if(!isOffline&&url.searchParams.has('m')){url.searchParams.set('m',m);history.replaceState(null,'',url)}
-  field('address').setCustomValidity('');updateUI(false);track('market_selected');
+  if(!isOffline&&(m==='au'||url.searchParams.has('m'))){url.searchParams.set('m',m);history.replaceState(null,'',url)}
+  field('address').setCustomValidity('');field('phone').setCustomValidity('');issue.hidden=true;
+  updateUI(false);track('market_selected');
 }
 all('[data-country]').forEach(s=>s.addEventListener('change',e=>changeMarket(e.target.value)));
 on('[data-model]',e=>choose(e.currentTarget.dataset.model));
@@ -146,7 +155,7 @@ function scrollToSection(id){
   if(!isOffline&&location.hash!==id)history.pushState(null,'',id);
   $(id).scrollIntoView({block:'start'});
 }
-on('#feature-model,[data-explore]',e=>{choose(e.currentTarget.dataset.explore||kind);scrollToSection('#spaces')});
+on('#feature-model,[data-explore]',e=>{e.preventDefault();choose(e.currentTarget.dataset.explore||kind);scrollToSection('#spaces')});
 function swipe(el,cb){
  let start=null;
  el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
@@ -171,7 +180,8 @@ function showTour(i){
   if(kind==='studio')$('#arrangement').value=layoutUse();
   updateSpecs();
   $('#view-photo').src=img(file);$('#view-photo').alt=alt;$('#tour-title').textContent=title;
-  $('#tour-intro').textContent=line;$('#tour-story').textContent=story;
+  $('#tour-intro').textContent=line;$('#tour-story').textContent=market==='au'&&kind==='sauna'&&tourIndex===3?
+    'The heater shown is in a Korean installation. Ask us about heater options and the electrical supply for your site in Australia.':story;
   showDialog(tour);motion($('.tour-text'));motion($('#view-photo'));track('gallery_view',{view:title});
 }
 $('#gallery').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)showTour(+b.dataset.card)});
@@ -189,7 +199,7 @@ document.addEventListener('keydown',e=>{
 const films={
  assembly:['assembly-timelapse','assembly-poster','A backyard build','Time-lapse of our crew assembling an earlier model. Its exterior differs from the current Studio.'],
  dusk:['sauna-dusk','sauna-dusk-poster','After sunset','Guests gather outdoors at a Wavyroom sauna event in Korea.'],
- stove:['sauna-stove','sauna-stove-poster','Step inside','Cedar lining and bench lighting in a Korean unit. North American fittings may differ.']
+ stove:['sauna-stove','sauna-stove-poster','Step inside','Cedar lining and bench lighting in a Korean unit. Fittings may vary by market.']
 };
 const film=$('video',cinema);
 on('[data-film]',e=>{
@@ -208,7 +218,9 @@ function mountModel(){
  }
 }
 function updateModelNote(){
- const note=view==='plan'?(kind==='studio'?'Example furniture layout. Final dimensions are confirmed in your shop drawings.':'Two tiers of cedar seating face the entry. Interior floor area is approximately 52 sq ft.'):
+ const note=market==='au'&&view==='plan'?'This plan is an example. We’ll confirm the final dimensions and fittings for your site.':
+ market==='au'&&view==='built'&&kind==='sauna'?'Explore the cedar benches and glazing. Ask us about local heater options.':
+ view==='plan'?(kind==='studio'?'Example furniture layout. Final dimensions are confirmed in your shop drawings.':'Two tiers of cedar seating face the entry. Interior floor area is approximately 52 sq ft.'):
  view==='parts'?'Separated panels show the floor, wood frame, wall insulation, glazing and roof.':
  kind==='studio'?'Try a different layout or open Layers to see how the panels fit together.':'Explore the Sauna shell. The heater, controls and stones are purchased separately.';
  $('#model-note').textContent=note;
@@ -231,6 +243,15 @@ function updateSummary(){
  const selection=field('purpose').value,k=selection==='sauna'?'sauna':'studio',both=selection==='both';
  const card=gallery.studio.find(c=>c[0]===selection);
  $('#quote-img').src=img(card?card[2]:kits[k].image);
+ const au=market==='au';
+ field('phone').placeholder=au?'0491 570 159':'(555) 123-4567';
+ if(au){
+   $('#quote-price').textContent=(both?'Studio and Sauna':kits[k].name)+' · AUD quote';
+   $('#quote-extra').textContent='We’ll confirm specifications, freight and assembly options for your location.';
+   $('#zip-label').textContent='Suburb and postcode';
+   field('address').placeholder='Surry Hills NSW 2010';
+   return;
+ }
  $('#quote-price').textContent=both?'Studio '+price('studio')+' / Sauna '+price('sauna'):'Kit from '+price(k)+' · '+area(k);
  $('#quote-extra').textContent='Local delivery, assembly, electrical, site costs and tax are extra.'+(k==='sauna'||both?' Heater package sold separately.':'');
  $('#zip-label').textContent=market==='ca'?'City and postal code':'City and ZIP code';
@@ -245,7 +266,7 @@ function openQuote(pick){
  }
  showDialog(quote);track('quote_open',{selection:field('purpose').value});
 }
-on('[data-quote]',e=>openQuote(e.currentTarget.dataset.quote));
+on('[data-quote]',e=>{e.preventDefault();openQuote(e.currentTarget.dataset.quote)});
 on('.close-done',()=>quote.close());
 field('purpose').addEventListener('change',()=>{
  const p=field('purpose').value;
@@ -274,6 +295,7 @@ function payloadFor(f){
  payload.set('source',clean(source+' | '+f.purpose));
  const page=new URL(isOffline?'https://www.wavyroom.com/en/':location.pathname, location.href);
  for(const k of ['s','utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(params.has(k))page.searchParams.set(k,params.get(k).slice(0,120));
+ if(market==='au')page.searchParams.set('m','au');
  payload.set('page',page.href);payload.set('submitted_at',new Date().toISOString());
  return payload;
 }
@@ -281,13 +303,17 @@ form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(send.disabled)return;
  const f=readLead();
- const hasCity=/[a-zA-Z\u00c0-\u024f]{2}/.test(f.address.replace(/[a-z]\d[a-z]\s?\d[a-z]\d/ig,''));
- const zip=market==='ca'?/\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\b/i:/\b\d{5}(-\d{4})?\b/;
+ const au=market==='au';
+ const locality=au?f.address.replace(/\b(NSW|VIC|ACT|SA|WA|TAS|NT|QLD)\b/ig,''):f.address.replace(/[a-z]\d[a-z]\s?\d[a-z]\d/ig,'');
+ const hasCity=/[a-zA-Z\u00c0-\u024f]{2}/.test(locality);
+ const digits=f.phone.replace(/\D/g,'');
+ const phoneOK=au?/^(?:0|61)[23478]\d{8}$/.test(digits.replace(/^610/,'61')):/^1?\d{10}$/.test(digits);
+ const zip=au?/\b\d{4}\b/:market==='ca'?/\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\b/i:/\b\d{5}(-\d{4})?\b/;
  const rules=[
-  ['address',hasCity&&zip.test(f.address),market==='ca'?'Enter your city and Canadian postal code.':'Enter your city and a five-digit ZIP code.'],
+  ['address',hasCity&&zip.test(f.address),au?'Enter your suburb and four-digit Australian postcode.':market==='ca'?'Enter your city and Canadian postal code.':'Enter your city and a five-digit ZIP code.'],
   ['name',f.name.length>=2,'Enter your full name.'],
   ['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email),'Check the email address.'],
-  ['phone',/^1?\d{10}$/.test(f.phone.replace(/\D/g,''))&&!/[A-Za-z]/.test(f.phone),'Enter a US or Canadian phone number with area code.']
+  ['phone',phoneOK&&/^\+?[\d(). -]+$/.test(f.phone),au?'Enter an Australian mobile or landline number, starting with 0 or +61.':'Enter a US or Canadian phone number with area code.']
  ];
  for(const [name,valid,msg] of rules){if(!valid){field(name).setCustomValidity(msg);field(name).reportValidity();return}}
  if(isOffline){

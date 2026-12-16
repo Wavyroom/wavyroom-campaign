@@ -1,4 +1,4 @@
-/* Wavyroom. Parametric cutaway for the North American Studio and Sauna.
+/* Wavyroom. Parametric cutaway for the Studio and Sauna.
    Coordinates in meters, Y up, entry towards +Z. All details are illustrative. */
 (() => {
   'use strict';
@@ -16,6 +16,9 @@
     const height=x=>hi+(x-ridge)*(x < ridge ? .70 : -.38);
     const top=x=>hi-(x-ridge)*.38;
     const bottom=.215, sill=.525, lintel=2.04, z0=back+.265,z1=front-(sauna?.50:.63);
+    // The painted lining sits just inside the deepest posts. It travels with
+    // each panel, so the timber skeleton is visible when the room opens up.
+    const lining=.222, paint=[253,253,250], soffit=x=>height(x)-.153;
     const left=.125,right=.976;
     const floor=[0,-.54,0],cap=[0,1.44,0];
     const sides=[[-1.06,.08,0],[1.42,.08,0],[0,.08,-.98],[0,.08,1.40]];
@@ -223,8 +226,8 @@
         pad(0,cz,.57,.34,bottom+.15,.077,[166,148,125]);
         // Fixed to the inner face of the rear panel when the shell opens.
         group=sides[2];
-        pad(0,back+.121,.056,.045,1.268,.682,[116,71,37]);
-        pad(0,back+.122,.404,.047,1.702,.055,[116,71,37]);
+        pad(0,back+lining+.022,.056,.045,1.268,.682,[116,71,37]);
+        pad(0,back+lining+.023,.404,.047,1.702,.055,[116,71,37]);
       } else {
         const z=back+.615,y=.979;
         rug(0,entrance-(long?1.71:.945),1.575,long?2.22:1.52);
@@ -282,6 +285,22 @@
           const l=cuts[i],r=cuts[i+1];
           slab(l,r,base,flat,.018,.097,wall,!flat,.96);
           slab(l,r,base,flat,.004,.017,[27,26,25],!flat);
+          if(!sauna) {
+            const u=Math.max(l,start+(end?lining:.002)),v=Math.min(r,finish-(end?lining:.002));
+            if(v>u){
+              // Smooth painted wall with soft falloff at the skirting and eaves.
+              const finishY=t=>flat||soffit(end?t:station+b*lining)+.002;
+              const y=Math.max(bottom,base),Y=finishY(u),V=finishY(v);
+              const tone=[1.0,.985,.94,.93][j];
+              const wash=(p,q,t)=>face([pos(u,p,lining),pos(v,p,lining),pos(v,q,lining),pos(u,q,lining)],
+                paint,t.map(k=>k*tone));
+              const mid=Math.min(Math.min(Y,V)-.02,y+.14);
+              if(mid>y)wash(y,mid,[.83,.83,.97,.97]);
+              face([pos(u,mid,lining),pos(v,mid,lining),pos(v,V,lining),pos(u,Y,lining)],
+                paint,[.97,.97,1.02,1.02].map(k=>k*tone));
+              slab(u,v,base,flat,.097,lining-.002,paint,!flat);
+            }
+          }
         }
         const count=Math.max(1,Math.round((up-lo)/.116));
         for(let i=0;i<count;i++){
@@ -310,6 +329,13 @@
         }
       }
       if(windowed) {
+        if(!sauna){
+          // Painted window and door reveals return to the dark metal trim.
+          for(const u of [L+.002,R-.002])
+            face([pos(u,B,.107),pos(u,B,lining),pos(u,H,lining),pos(u,H,.107)],paint,[.82,.92,.99,.92]);
+          for(const y of [B+.002,H-.002])
+            face([pos(L,y,.107),pos(R,y,.107),pos(R,y,lining),pos(L,y,lining)],shade(paint,y>1?.86:1));
+        }
         for(let u of [L,R-.052,...(frontWall||sauna?[]:[(L+R)/2-.026])])
           slab(u,u+.052,B,H,-.025,.107,edge);
         for(let y of [B,H-.048])slab(L,R,y,y+.048,-.033,.108,steel);
@@ -339,6 +365,14 @@
     }
     // Asymmetric canopy with an exposed zinc fascia and staggered shingle tabs.
     group=cap;
+    if(!sauna){
+      for(const [l,r] of [[-a+lining,ridge],[ridge,a-lining]]) {
+        const backEdge=back+lining-.003,frontEdge=front-lining+.003;
+        slope(l,r,soffit(l),soffit(r),backEdge,frontEdge,.015,paint);
+        face([[l,soffit(l)-.001,backEdge],[r,soffit(r)-.001,backEdge],
+              [r,soffit(r)-.001,frontEdge],[l,soffit(l)-.001,frontEdge]],paint,[.84,.91,.97,.90]);
+      }
+    }
     for(let [l,r,Y,over] of [[-a-.055,ridge,height,.016],[ridge-.412,a+.06,top,d-front+.047]]) {
       const z=front+over,Z=back-.055;
       slope(l,r,Y(l),Y(r),Z,z,.082,steel);
