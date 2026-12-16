@@ -425,3 +425,8 @@ dialog .close:hover{background:var(--lime)}
  .technology.section{padding-block:clamp(42px,6.6svh,60px)}
  .art{height:clamp(330px,min(36vw,100svh - 310px),530px)}
 }
+
+/* Country-specific availability, pricing and planning. */
+html[data-market=au] [data-na],html:not([data-market=au]) [data-au]{display:none!important}
+[data-market=au] .prices .country span:after{content:" / AUD"}
+[data-market=au] .price strong{font-size:clamp(1.15rem,1.65vw,1.65rem)}
